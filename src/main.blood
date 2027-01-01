@@ -1,0 +1,16 @@
+// Smoke entry for `blood check`, `blood run`, and `blood test`.
+
+fn main() {
+    let s0 = initial_state();
+    let s1 = toggle_switch(s0);
+    let s2 = step_sim(s1, 0.5, 1.0);
+    let _ = s2;
+}
+
+#[test]
+fn switch_opens_bridge_deterministically() {
+    let s0 = initial_state();
+    let s1 = toggle_switch(s0);
+    assert(s1.switch_active);
+    assert(s1.bridge_open);
+}

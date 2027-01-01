@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>blood-test — Paper Silhouette Spike</title>
+    <style>
+        body {
+            margin: 0;
+            background: #141210;
+            color: #f3ead8;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            font-family: system-ui, sans-serif;
+        }
+
+        canvas {
+            background: radial-gradient(circle at 50% 30%, #3a2e22, #15120f 75%);
+            border: 1px solid #4d4133;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="game" width="800" height="420"></canvas>
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+        let switchActive = false;
+        let playerX = 80;
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" || e.key === "d") playerX += 14;
+            if (e.key === "ArrowLeft" || e.key === "a") playerX -= 14;
+            if (e.key === "e" || e.key === " ") switchActive = !switchActive;
+        });
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Warm miniature diorama floor
+            ctx.fillStyle = "#2b231b";
+            ctx.fillRect(0, 320, 800, 100);
+
+            // Switch-controlled bridge
+            ctx.fillStyle = switchActive ? "#e6b85c" : "#554b40";
+            ctx.fillRect(320, switchActive ? 290 : 350, 160, 14);
+
+            // Silhouette player
+            ctx.fillStyle = "#090807";
+            ctx.fillRect(playerX, 272, 22, 48);
+
+            ctx.fillStyle = "#d9cbb4";
+            ctx.fillText("A/D or Left/Right: move | E/Space: toggle bridge", 20, 28);
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+
+</html>

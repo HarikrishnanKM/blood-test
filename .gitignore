@@ -1,0 +1,14 @@
+# Build & compiler outputs
+target/
+dist/
+*.wasm
+*.o
+*.obj
+*.dSYM/
+
+# Editor & OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

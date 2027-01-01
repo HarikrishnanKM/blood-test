@@ -1,0 +1,48 @@
+// Pure simulation scaffold: silhouette player + switch-controlled bridge state.
+// Keep rendering and input outside this module so `blood test` stays deterministic.
+
+struct SimState {
+    player_x: f32,
+    player_y: f32,
+    vx: f32,
+    vy: f32,
+    switch_active: bool,
+    bridge_open: bool,
+}
+
+fn initial_state() -> SimState {
+    SimState {
+        player_x: 32.0,
+        player_y: 240.0,
+        vx: 0.0,
+        vy: 0.0,
+        switch_active: false,
+        bridge_open: false,
+    }
+}
+
+fn toggle_switch(state: SimState) -> SimState {
+    let next_active = !state.switch_active;
+    SimState {
+        player_x: state.player_x,
+        player_y: state.player_y,
+        vx: state.vx,
+        vy: state.vy,
+        switch_active: next_active,
+        bridge_open: next_active,
+    }
+}
+
+fn step_sim(state: SimState, dt: f32, move_dir: f32) -> SimState {
+    let speed = 140.0;
+    let next_x = state.player_x + move_dir * speed * dt;
+    let next_y = state.player_y + state.vy * dt;
+    SimState {
+        player_x: next_x,
+        player_y: next_y,
+        vx: move_dir * speed,
+        vy: state.vy,
+        switch_active: state.switch_active,
+        bridge_open: state.bridge_open,
+    }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "blood-test"
+version = "0.1.0"
+edition = "2027"
+
+[targets]
+sim = "src/sim.blood"
+bin = "src/main.blood"
